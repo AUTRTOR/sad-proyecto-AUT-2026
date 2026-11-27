@@ -16,7 +16,7 @@ Vagrant.configure("2") do |config|
     # eth4: LAN de gestion o intranet
     gw.vm.network "private_network", ip: "172.3.#{N}.1", netmask: "255.255.255.0", virtualbox__intnet: "red_gestion"
 
-    gw.vm.provision "shell", path: "gw/provision.sh"   
+    gw.vm.provision "shell", path: "gw/provision.sh", args: [N]
     gw.vm.provider "virtualbox" do |vb|
         vb.name = "gw"
         vb.gui = false
@@ -135,5 +135,28 @@ Vagrant.configure("2") do |config|
         vb.customize ["modifyvm", :id, "--groups", "/sad"]
     end
   end
+  # Un equipo cualquiera de Internet (red_wan), para probar el cortafuegos desde fuera
+  config.vm.define "externo" do |externo|
+    externo.vm.box = "bento/debian-13"
+    externo.vm.hostname = "externo-#{iniciales}"
+    externo.vm.network "private_network", ip: "203.0.113.10", netmask:
+    "255.255.255.0", virtualbox__intnet: "red_wan"
+    externo.vm.provision "shell", path: "externo/provision.sh"
+    # Su ruta por defecto es el gw: así podemos intentar llegar a las redes internas
+    externo.vm.provision "shell",
+      run: "always",
+      inline: "ip route replace default via 203.0.113.254"
+    externo.vm.provider "virtualbox" do |vb|
+      vb.name = "externo-wan"
+      vb.gui = false
+      vb.memory = "256"
+      vb.cpus = 1
+      vb.linked_clone = true
+      vb.customize ["modifyvm", :id, "--groups", "/sad"]
+    end
+  end
+
+
+
 end
 
