@@ -3,6 +3,8 @@
 # N llega como argumento desde el vagrantfile
 N=$1
 
+echo "Maquina: $HOST, N=$N"
+
 # El script se detiene si hay errores
 set -e
 export DEBIAN_FRONTEND=noninteractive

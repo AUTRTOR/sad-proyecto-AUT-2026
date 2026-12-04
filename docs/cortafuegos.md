@@ -16,12 +16,12 @@ La siguiente tabla contiene cada una de las zonas, qué máquinas contiene, qui�
 Plasmará la política de neustro cortafuegos, que posteriormente implementaremos a base de reglas de nftables. En cada
 
 
-| Origen ↓ / Destino →  | Internet                          | DMZ                               | LAN   | Gestión           |
-| :--                   | :--                               | :--                               | :--   | :--               |
-| **Internet**          | —                                 | Ej.: web 80/443                   | Nada  | Nada              |
-| **DMZ**               | Ej.: actualizaciones, hora, DNS   | —                                 | Nada  | ¿tú que crees?    |
-| **LAN**               | Cualquier protocolo y puerto      | 80 y 443 de www. SSH de adminpc   | —     | ¿tú que crees?    |
-| **Gestión**           | Ej.: actualizaciones, hora, DNS   | Nada                              | Nada  | —                 |
+| Origen ↓ / Destino →  | Internet                          | DMZ                                         | LAN   | Gestión           |
+| :--                   | :--                               | :--                                         | :--   | :--               |
+| **Internet**          | —                                 | Ej.: web 80/443                             | Nada  | Nada              |
+| **DMZ**               | Ej.: actualizaciones, hora, DNS   | —                                           | Nada  | ¿tú que crees?    |
+| **LAN**               | R3. Cualquier protocolo y puerto  | R4. 80 y 443 de www. R5. SSH de adminpc     | —     | ¿tú que crees?    |
+| **Gestión**           | Ej.: actualizaciones, hora, DNS   | Nada                                        | Nada  | —                 |
 
 
 
@@ -48,6 +48,6 @@ Lo que no aparezca, está prohibido.
 | R4    | Desde la LAN se puede acceder a la web de `www` (80 y 443)                                                   |
 | R5    | `adminpc` y sólo `adminpc`, pueden entrar por SSH a las máquinas de la DMZ y al idp                          |
 | R6    | **La DMZ y Gestión** sólo pueden iniciar conexiones hacia Internet para actualizarse (80 y 443), DNS (53, TCP y UDP) y hora (UDP 123)  |
-| R7    | **Nada** de la DMZ puede iniciar conexiones hacia la LAN                                                      |
+| R7    | **Nada** de la DMZ puede iniciar conexiones hacia la LAN                                                     |
 
 

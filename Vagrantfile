@@ -50,7 +50,7 @@ Vagrant.configure("2") do |config|
 
   # Adminpc en la LAN
   config.vm.define "adminpc" do |adminpc|
-    adminpc.vm.box = "generic/alpine319"
+    externo.vm.box = "bento/debian-13"
     adminpc.vm.hostname = "adminpc-#{iniciales}"
     adminpc.vm.network "private_network", ip: "172.2.#{N}.10", netmask: "255.255.255.0", virtualbox__intnet: "red_lan"
 
