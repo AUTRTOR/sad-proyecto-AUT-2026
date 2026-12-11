@@ -16,12 +16,12 @@ La siguiente tabla contiene cada una de las zonas, qué máquinas contiene, qui�
 Plasmará la política de neustro cortafuegos, que posteriormente implementaremos a base de reglas de nftables. En cada
 
 
-| Origen ↓ / Destino →  | Internet                          | DMZ                                         | LAN   | Gestión           |
-| :--                   | :--                               | :--                                         | :--   | :--               |
-| **Internet**          | —                                 | Ej.: web 80/443                             | Nada  | Nada              |
-| **DMZ**               | Ej.: actualizaciones, hora, DNS   | —                                           | Nada  | ¿tú que crees?    |
-| **LAN**               | R3. Cualquier protocolo y puerto  | R4. 80 y 443 de www. R5. SSH de adminpc     | —     | ¿tú que crees?    |
-| **Gestión**           | Ej.: actualizaciones, hora, DNS   | Nada                                        | Nada  | —                 |
+| Origen ↓ / Destino →  | Internet                          | DMZ                                         | LAN   | Gestión              |
+| :--                   | :--                               | :--                                         | :--   | :--                  |
+| **Internet**          | —                                 | Ej.: web 80/443                             | Nada  | Nada                 |
+| **DMZ**               | Ej.: actualizaciones, hora, DNS   | —                                           | Nada  | acceso a IDP:389 TCP |
+| **LAN**               | R3. Cualquier protocolo y puerto  | R4. 80 y 443 de www. R5. SSH de adminpc     | —     | acceso a IDP:389 TCP |
+| **Gestión**           | Ej.: actualizaciones, hora, DNS   | Nada                                        | Nada  | —                    |
 
 
 
