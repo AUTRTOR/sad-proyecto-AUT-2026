@@ -51,3 +51,6 @@ Lo que no aparezca, está prohibido.
 | R7    | **Nada** de la DMZ puede iniciar conexiones hacia la LAN                                                     |
 
 
+# 4 Procedimiento para agregar una nueva regla al cortafuegos
+1. agrego la regla al fichero `cortafuegos.md` 
+2. Ejecuto el script `/vagrant/gw/aplicar.sh` para **validar** y **aplicar** la nueva regla.
